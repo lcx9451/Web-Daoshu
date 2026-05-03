@@ -1,0 +1,180 @@
+# ============================================
+# Python
+# ============================================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+.eggs/
+*.egg
+MANIFEST
+dist/
+build/
+sdist/
+wheels/
+parts/
+var/
+
+# ============================================
+# Virtual Environment
+# ============================================
+.venv/
+venv/
+ENV/
+env/
+*.venv
+env.bak/
+venv.bak/
+.python-version
+
+# ============================================
+# IDE
+# ============================================
+.vscode/*
+!.vscode/extensions.json
+!.vscode/launch.json
+!.vscode/settings.json
+.idea/*
+!.idea/codeStyles/
+!.idea/runConfigurations/
+*.swp
+*.swo
+*.sublime-project
+*.sublime-workspace
+
+# ============================================
+# Environment Variables
+# ============================================
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# ============================================
+# Database
+# ============================================
+*.db
+*.sqlite
+*.sqlite3
+*.db-shm
+*.db-wal
+
+# ============================================
+# Logs
+# ============================================
+logs/
+*.log
+*.log.*
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# ============================================
+# Testing & Coverage
+# ============================================
+.pytest_cache/
+.coverage
+.coverage.*
+*.coverage.json
+*.coverage.lcov
+htmlcov/
+*.cover
+.tox/
+.nox/
+.cache/
+nosetests.xml
+coverage.xml
+*.cover
+.hypothesis/
+
+# ============================================
+# Docker
+# ============================================
+.dockerignore
+
+# ============================================
+# Alembic
+# ============================================
+alembic/versions/*.pyc
+alembic/versions/__pycache__/
+
+# ============================================
+# Poetry / Package Management
+# ============================================
+.poetry.lock
+
+# ============================================
+# PyInstaller
+# ============================================
+*.manifest
+*.spec
+
+# ============================================
+# Translations
+# ============================================
+*.mo
+*.pot
+
+# ============================================
+# Framework Specific (Django/Flask/Scrapy)
+# ============================================
+local_settings.py
+db.sqlite3
+db.sqlite3-journal
+instance/
+.webassets-cache
+.scrapy
+
+# ============================================
+# Jupyter / IPython
+# ============================================
+.ipynb_checkpoints
+profile_default/
+ipython_config.py
+
+# ============================================
+# SageMath
+# ============================================
+*.sage.py
+
+# ============================================
+# Celery
+# ============================================
+celerybeat-schedule
+
+# ============================================
+# MyPy
+# ============================================
+.mypy_cache/
+.dmypy.json
+dmypy.json
+
+# ============================================
+# Ruff
+# ============================================
+.ruff_cache/
+
+# ============================================
+# OS Files
+# ============================================
+Thumbs.db
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+
+# ============================================
+# Backup / Temp Files
+# ============================================
+*.bak
+*.backup
+*.tmp
+*.temp
+*~
+*.pid
+*.pid.lock
+*.seed

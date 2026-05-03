@@ -1,0 +1,269 @@
+[project]
+name = "fastapi-enterprise"
+version = "1.0.0"
+description = "Python FastAPI 企业级项目模板 - 生产就绪的 API 服务架构"
+license = "MIT"
+readme = "README.md"
+requires-python = ">=3.12,<3.14"
+authors = [
+    {name = "lcx", email = "1405164278@qq.com"}
+]
+dependencies = [
+    "fastapi>=0.136.0,<0.137.0",
+    "uvicorn[standard]>=0.45.0,<0.46.0",
+    "gunicorn>=25.3.0,<26.0.0",
+    "sqlalchemy[asyncio]>=2.0.49,<3.0.0",
+    "alembic>=1.18.4,<2.0.0",
+    "pydantic[email]>=2.13.3,<3.0.0",
+    "pydantic-settings>=2.14.0,<3.0.0",
+    "email-validator>=2.3.0,<3.0.0",
+    "python-jose[cryptography]>=3.5.0,<4.0.0",
+    "passlib>=1.7.4,<2.0.0",
+    "bcrypt>=4.0.0,<5.0.0",
+    "python-multipart>=0.0.26,<0.0.27",
+    "redis>=7.4.0,<8.0.0",
+    "celery>=5.6.3,<6.0.0",
+    "httpx>=0.28.1,<0.29.0",
+    "structlog>=25.5.0,<26.0.0",
+    "python-json-logger>=4.1.0,<5.0.0",
+    "tenacity>=9.1.4,<10.0.0",
+    "pytz>=2026.1.post1,<2027.0.0",
+    "python-multipart>=0.0.26,<0.0.27",
+    "python-dateutil>=2.9.0,<3.0.0",
+    "asyncpg>=0.31.0,<0.32.0",
+    "asyncer>=0.0.17,<0.0.18",
+    "fastapi-pagination>=0.15.12,<0.16.0",
+    "limits>=5.8.0,<6.0.0",
+    "orjson>=3.11.8,<4.0.0",
+    "slowapi>=0.1.9,<0.2.0; python_version >= '3.12' and python_version < '4.0'",
+    "langchain (>=1.2.15,<2.0.0)",
+    "langchain-community (>=0.4.1,<0.5.0)",
+    "openai (>=2.32.0,<3.0.0)",
+    "python-dotenv (>=1.2.2,<2.0.0)",
+    "dashscope (>=1.25.17,<2.0.0)",
+    "opencv-python (>=4.13.0.92,<5.0.0.0)",
+    "beautifulsoup4 (>=4.14.3,<5.0.0)",
+    "trafilatura (>=2.0.0,<3.0.0)",
+    "cloudscraper (>=1.2.71,<2.0.0)",
+    "chardet (>=7.4.3,<8.0.0)",
+    "langchain-mcp-adapters (>=0.2.2,<0.3.0)",
+    "langchain-chroma (>=1.1.0,<2.0.0)",
+    "chromadb (>=1.5.8,<2.0.0)",
+    "docx2txt (>=0.9,<0.10)",
+    "unstructured[html,markdown] (>=0.22.22,<0.23.0)",
+    "pypdf (>=6.10.2,<7.0.0)",
+    "langchain-ollama (>=1.1.0,<2.0.0)",
+    "langchain-openai (>=1.2.0,<2.0.0)",
+    "ddgs (>=9.14.1,<10.0.0)",
+    "prometheus-fastapi-instrumentator>=7.0.0,<8.0.0",
+    "langgraph-checkpoint-postgres (>=3.0.5,<4.0.0)",
+    "langgraph-checkpoint-redis (>=0.4.1,<0.5.0)",
+    "arxiv (>=3.0.0,<4.0.0)",
+    "langgraph[postgres] (>=1.1.9,<2.0.0)",
+    "oss2 (>=2.19.1,<3.0.0)",
+    "psycopg[async,binary] (>=3.3.3,<4.0.0)",
+    "python-docx (>=1.2.0,<2.0.0)",
+    "pyaudio (>=0.2.14,<0.3.0)",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=9.0.3,<10.0.0",
+    "pytest-asyncio>=1.3.0,<2.0.0",
+    "pytest-cov>=7.1.0,<8.0.0",
+    "pytest-mock>=3.15.1,<4.0.0",
+    "factory-boy>=3.3.3,<4.0.0",
+    "faker>=33.0.0,<34.0.0",
+    "ruff>=0.15.11,<0.16.0",
+    "mypy>=1.20.2,<2.0.0",
+    "pre-commit>=4.6.0,<5.0.0",
+    "types-redis>=4.6.0.20241004,<5.0.0",
+    "types-passlib>=1.7.7.20260211,<2.0.0",
+    "types-pytz>=2026.1.1.20260408,<2027.0.0",
+    "types-python-dateutil>=2.9.0.20241004,<3.0.0",
+    "ipython>=9.12.0,<10.0.0",
+    "mkdocs>=1.6.1,<2.0.0",
+    "mkdocs-material>=9.7.6,<10.0.0",
+    "mkdocstrings>=1.0.4,<2.0.0",
+    "mkdocstrings-python>=2.0.3,<3.0.0",
+    "aiosqlite>=0.19.0,<1.0.0",
+    "httpx>=0.28.1,<0.29.0",
+]
+
+[project.urls]
+Repository = "https://github.com/yourusername/fastapi-enterprise"
+Documentation = "https://github.com/yourusername/fastapi-enterprise#readme"
+
+[tool.poetry]
+packages = [{include = "app", from = "src"}]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+select = [
+  "E",    # pycodestyle errors
+  "W",    # pycodestyle warnings
+  "F",    # pyflakes
+  "I",    # isort
+  "N",    # pep8-naming
+  "UP",   # pyupgrade
+  "YTT",  # flake8-2020
+  "ANN",  # flake8-annotations
+  "S",    # flake8-bandit
+  "BLE",  # flake8-blind-except
+  "FBT",  # flake8-boolean-trap
+  "B",    # flake8-bugbear
+  "A",    # flake8-builtins
+  "COM",  # flake8-commas
+  "C4",   # flake8-comprehensions
+  "DTZ",  # flake8-datetimez
+  "T10",  # flake8-debugger
+  "DJ",   # flake8-django
+  "EXE",  # flake8-executable
+  "ISC",  # flake8-implicit-str-concat
+  "G",    # flake8-logging
+  "FLY",  # flynt
+  "M",    # flake8-mutable
+  "NPY",  # flake8-pep585
+  "PIE",  # flake8-pie
+  "PL",   # pylint
+  "RSE",  # flake8-raise
+  "RUF",  # ruff-specific
+  "SIM",  # flake8-simplify
+  "TID",  # flake8-tidy-imports
+  "TCH",  # flake8-type-checking
+  "INT",  # flake8-unused-arguments
+  "ARG",  # flake8-unused-arguments
+  "PTH",  # flake8-use-pathlib
+  "ERA",  # eradicate
+]
+ignore = [
+  "ANN101",  # Missing type annotation for self
+  "ANN102",  # Missing type annotation for cls
+  "ANN401",  # Dynamically typed expressions (typing.Any) are disallowed
+  "PLR0911",  # Too many statements
+  "PLR0912",  # Too many branches
+  "PLR0913",  # Too many arguments
+  "PLR0915",  # Too many expressions
+  "PLR2004",  # Magic value used in comparison
+  "PLW0603",  # Using the global statement
+  "PLC0415",  # Import should be at the top-level of a file
+  "S101",     # Use of assert
+  "S303",     # Use of subprocess.run with shell=True
+  "S306",     # Use of subprocess.run with shell=True
+  "RUF001",   # Ambiguous characters (for Chinese text)
+  "RUF002",   # Ambiguous characters in docstrings (for Chinese text)
+  "RUF003",   # Ambiguous characters in comments (for Chinese text)
+  "BLE001",   # Blind exception (used intentionally in production)
+  "ANN003",   # Missing type annotation for **kwargs
+  "ANN201",   # Missing return type annotation for public function
+  "ANN202",   # Missing return type annotation for private function
+  "ANN204",   # Missing return type annotation for special method __init__
+  "ARG001",   # Unused function argument
+  "ARG002",   # Unused method argument (kwargs)
+  "B008",     # Do not perform function call in argument defaults (FastAPI Depends)
+  "DTZ005",   # datetime.now() called without a tz argument
+  "G004",     # Logging statement uses f-string
+  "TID252",   # Prefer absolute imports over relative imports from parent modules
+  "SIM108",   # Use ternary operator instead of if-else-block
+  "E712",     # Avoid equality comparisons to True (SQLAlchemy)
+  "UP042",    # Class inherits from both str and enum.Enum (FastAPI compatibility)
+]
+
+[tool.ruff.lint.isort]
+known-first-party = ["app", "src"]
+section-order = ["future", "stdlib", "third-party", "first-party", "local-folder"]
+force-sort-within-sections = true
+case-sensitive = false
+no-lines-before = ["future", "stdlib", "third-party"]
+lines-after-imports = 2
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+line-ending = "auto"
+
+[tool.mypy]
+python_version = "3.12"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+ignore_missing_imports = true
+disallow_any_generics = true
+warn_unreachable = true
+no_implicit_optional = true
+no_implicit_reexport = true
+strict_equality = true
+warn_no_return = true
+warn_redundant_casts = true
+warn_unused_ignores = true
+show_error_codes = true
+show_traceback = true
+pretty = true
+exclude = [
+    '\.venv',
+    'venv',
+    'ENV',
+    'env',
+    '\.git',
+    '\.hg',
+    '\.mypy_cache',
+    '\.tox',
+    'build',
+    'dist',
+    '__pycache__',
+    'alembic',
+    'tests'
+]
+plugins = []
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+addopts = "-v --tb=short --strict-markers"
+asyncio_mode = "auto"
+markers = [
+    "slow: marks tests as slow (deselect with '-m \"not slow\"')",
+    "integration: marks tests as integration tests",
+    "unit: marks tests as unit tests",
+]
+log_cli = true
+log_cli_level = "INFO"
+log_cli_format = "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+
+[tool.coverage.run]
+source = ["src"]
+omit = [
+    "*/tests/*",
+    "*/test_*.py",
+    "*/__init__.py",
+    "*/conftest.py",
+]
+
+[tool.coverage.report]
+exclude_lines = [
+    "pragma: no cover",
+    "def __repr__",
+    "if TYPE_CHECKING:",
+    "if __name__ == .__main__.:",
+    "raise AssertionError",
+    "raise NotImplementedError",
+    "@abstractmethod",
+    "@abc.abstract",
+]
+show_missing = true
+skip_covered = false
+precision = 2
+
+[[tool.poetry.source]]
+name = "aliyun"
+url = "https://mirrors.aliyun.com/pypi/simple/"
+priority = "primary"
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
